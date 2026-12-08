@@ -1,5 +1,9 @@
+import Contador from "../../components/MagiaDoJSX/Contador";
+
 export default function ContadorPage() {
   return (
-    <div>page</div>
-  )
+    <main>
+      <Contador />
+    </main>
+  );
 }

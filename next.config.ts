@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    domains: ["deisishop.pw.deisi.ulusofona.pt"],
+  },
 };
 
 export default nextConfig;

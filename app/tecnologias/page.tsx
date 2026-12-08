@@ -1,34 +1,32 @@
 import tecnologias from '@/app/data/tecnologias.json';
+import TecnologiaCard from "../../components/MagiaDoJSX/TecnologiaCard";
+import TecnologiaDetailsCard from "../../components/MagiaDoJSX/TecnologiaDetailsCard";
 
-export default function page() {
+export default function Page() {
 
-const listaTecnologias = JSON.parse(JSON.stringify(tecnologias))
+    const listaTecnologias = JSON.parse(JSON.stringify(tecnologias));
 
-  return (
-    <div>
-        <h2>Tecnologias Exploradas</h2>
-
+    return (
         <div>
-    {listaTecnologias.map((tecnologia : any, i: number) => {
-        return (
-            <div key={i} className="bg-white text-black rounded-xl shadow-lg p-6 m-4">
+            <h2>Tecnologias Exploradas</h2>
 
-                <img
-                    className="object-contain mb-4"
-                    src={`/tecnologias/${tecnologia.image}`}
-                    alt={tecnologia.title}
-                    width={80}
-                    height={80}
-                />
-
-
-                <h3>{tecnologia.title}</h3>
-                <p>{tecnologia.description}</p>
-                <p>Rating: {tecnologia.rating}/5</p>
+            <div>
+                {listaTecnologias.map((tecnologia: any, i: number) => {
+                    return (
+                        <TecnologiaCard
+                            key={i}
+                            tecnologia={tecnologia}
+                        />
+                    );
+                })}
             </div>
-        )
-    })}
-</div>
-    </div>
-  )
+
+            <h2>Detalhes da Tecnologia</h2>
+
+            <TecnologiaDetailsCard
+                tecnologia={listaTecnologias[0]}
+            />
+
+        </div>
+    );
 }
